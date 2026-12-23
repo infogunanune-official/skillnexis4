@@ -1,0 +1,43 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SkillNexis AI Business Automation Platform (AWS Lambda + EventBridge + HTTP API)
+
+Globals:
+  Function:
+    Timeout: 60
+    MemorySize: 512
+    Runtime: python3.12
+    Environment:
+      Variables:
+        DEMO_MODE: "true"
+        DATABASE_PATH: "/tmp/automation_platform.db"
+        OPENAI_MODEL: "gpt-4o-mini"
+
+Resources:
+  AutomationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: skillnexis-ai-automation
+      CodeUri: ../
+      Handler: cloud_functions.main.lambda_handler
+      Events:
+        ScheduledEmailSweep:
+          Type: Schedule
+          Properties:
+            Schedule: rate(15 minutes)
+            Description: Periodically check emails, generate replies, and schedule meetings
+        HttpApiProxy:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+        HttpApiRoot:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: GET
+
+Outputs:
+  ApiUrl:
+    Description: "HTTP API endpoint for the AI Automation Platform & Dashboard"
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/"

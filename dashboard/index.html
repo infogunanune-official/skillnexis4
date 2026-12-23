@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillNexis AI Automation Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>SkillNexis AI Automation Platform</h1>
+        <p class="subtitle">Email Triage • AI Auto-Replies • Calendar API • Weekly Reports • Agents</p>
+      </div>
+    </div>
+    <div class="status-controls">
+      <span id="healthBadge" class="badge badge-neutral">Connecting...</span>
+      <button id="runPipelineBtn" class="btn btn-primary">Run Automation Pipeline</button>
+      <button id="genReportBtn" class="btn btn-secondary">Generate Weekly Report</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Emails Monitored</span>
+        <strong id="kpiEmails" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Action Items</span>
+        <strong id="kpiTasks" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">AI Responses Sent</span>
+        <strong id="kpiResponses" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Meetings Scheduled</span>
+        <strong id="kpiMeetings" class="kpi-value">0</strong>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tasks">Tasks &amp; Summary</button>
+      <button class="tab-btn" data-tab="responses">AI Responses</button>
+      <button class="tab-btn" data-tab="calendar">Calendar Events</button>
+      <button class="tab-btn" data-tab="reports">Weekly Reports</button>
+      <button class="tab-btn" data-tab="agents">AI Agents</button>
+      <button class="tab-btn" data-tab="logs">Automation Logs</button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <section id="tab-tasks" class="panel active">
+      <div class="panel-header">
+        <h2>Prioritized Action Items</h2>
+        <p id="taskSummaryText" class="muted"></p>
+      </div>
+      <div id="tasksList" class="card-list"></div>
+    </section>
+
+    <section id="tab-responses" class="panel">
+      <div class="panel-header">
+        <h2>Auto-Generated AI Email Responses</h2>
+      </div>
+      <div id="responsesList" class="card-list"></div>
+    </section>
+
+    <section id="tab-calendar" class="panel">
+      <div class="panel-header">
+        <h2>Scheduled Meetings (Calendar API)</h2>
+      </div>
+      <div id="calendarList" class="card-list"></div>
+    </section>
+
+    <section id="tab-reports" class="panel">
+      <div class="panel-header">
+        <h2>Weekly Executive Reports</h2>
+      </div>
+      <div id="reportsList" class="card-list"></div>
+    </section>
+
+    <section id="tab-agents" class="panel">
+      <div class="panel-header">
+        <h2>Interactive AI Agents</h2>
+        <p class="muted">Run the LangChain Web Research Agent or CrewAI Multi-Agent Workflow.</p>
+      </div>
+      <div class="agent-grid">
+        <div class="card">
+          <h3>Web Research Agent</h3>
+          <input id="researchInput" type="text" class="input" value="Latest trends in enterprise AI agent orchestration" />
+          <button id="runResearchBtn" class="btn btn-primary">Run Web Research</button>
+          <pre id="researchOutput" class="code-box">Results will appear here...</pre>
+        </div>
+        <div class="card">
+          <h3>CrewAI Multi-Agent Workflow</h3>
+          <input id="workflowInput" type="text" class="input" value="Automating SaaS customer onboarding and support" />
+          <button id="runWorkflowBtn" class="btn btn-primary">Run CrewAI Workflow</button>
+          <pre id="workflowOutput" class="code-box">Executive brief will appear here...</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-logs" class="panel">
+      <div class="panel-header row-between">
+        <h2>Automation Execution Logs</h2>
+        <button id="refreshLogsBtn" class="btn btn-secondary">Refresh Logs</button>
+      </div>
+      <div id="logsList" class="log-table"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

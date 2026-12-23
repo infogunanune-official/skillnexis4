@@ -1,0 +1,9 @@
+{
+  "name": "skillnexis-ai-automation-platform",
+  "version": "1.0.0",
+  "description": "Local Node.js preview server for the SkillNexis AI Automation Dashboard & API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
